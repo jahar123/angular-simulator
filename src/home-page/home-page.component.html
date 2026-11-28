@@ -29,7 +29,7 @@
             <option value="spring">Источник</option>
             <option value="lake">Озеро</option>
           </select>
-          <img class="item-icon" src="images/arrow_icon.svg" alt="Выбор" />
+          <fa-icon class="item-icon" [icon]="arrowIcon"></fa-icon>
         </div>
 
         <div class="form-item" id="form-item-date">
@@ -43,7 +43,7 @@
               }
             </span>
           </label>
-          <img class="item-icon calendar-icon" src="images/calendar_icon.svg" alt="Календарь" />
+           <fa-icon class="item-icon calendar-icon" [icon]="calendarIcon"></fa-icon>
           <input type="date" id="input-date" name="date" [(ngModel)]="selectedDate" />
         </div>
 
@@ -64,7 +64,7 @@
             name="participants"
             [(ngModel)]="selectedParticipants"
           />
-          <img class="item-icon" src="images/arrow_icon.svg" alt="Выбор" />
+          <fa-icon class="item-icon" [icon]="arrowIcon"></fa-icon>
         </div>
 
         <button
@@ -123,7 +123,7 @@
 
       @for (tour of tours; track tour.id) {
         <div class="tour-card" id="tour-card-{{ tour.id }}">
-          <img [src]="'images/' + tour.icon + '_icon.svg'" />
+          <fa-icon [icon]="tourIcons[tour.icon]"></fa-icon>
           <h3>{{ tour.title }}</h3>
           <p>{{ tour.description }}</p>
         </div>
