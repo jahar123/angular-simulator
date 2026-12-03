@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToastService } from '../app/toast.service';
@@ -30,6 +30,7 @@ export class HeaderComponent {
 
   toastService: ToastService = inject(ToastService);
   themeService: ThemeService = inject(ThemeService);
+  private cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
   spinnerIcon: IconDefinition = faSpinner;
   logoIcon: IconDefinition = faMountain;
   sunIcon: IconDefinition = faSun;
@@ -48,8 +49,14 @@ export class HeaderComponent {
   ];
 
   constructor() {
-    setInterval(() => { this.currentDate = new Date().toLocaleString() }, 1000);
-    setTimeout(() => { this.isLoading = false }, 2000);
+    setInterval(() => {
+      this.currentDate = new Date().toLocaleString();
+      this.cdr.detectChanges();
+    }, 1000);
+    setTimeout(() => {
+      this.isLoading = false;
+      this.cdr.detectChanges();
+    }, 1500);
   }
 
   onDarkModeChange(isDark: boolean): void {
