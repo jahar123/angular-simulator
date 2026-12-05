@@ -8,10 +8,10 @@
           <div class="form-text">
             <span class="item-title">Локация для тура</span>
             <span class="item-value">
-              @switch  (selectedLocation) {
+              @switch (selectedLocation) {
                 @case ('') {
                   выберите из списка
-                }  
+                }
                 @case ('waterfall') {
                   Водопад
                 }
@@ -43,33 +43,38 @@
               }
             </span>
           </label>
-           <fa-icon class="item-icon calendar-icon" [icon]="calendarIcon"></fa-icon>
+          <fa-icon class="item-icon calendar-icon" [icon]="calendarIcon"></fa-icon>
           <input type="date" id="input-date" name="date" [(ngModel)]="selectedDate" />
         </div>
 
         <div class="form-item" id="form-item-participants">
-          <label for="input-participants" class="form-text">
+          <div class="form-text">
             <span class="item-title">Участники</span>
             <span class="item-value">
               @if (selectedParticipants === '') {
                 выберите из списка
               } @else {
-                {{ selectedParticipants }}
+                {{ selectedParticipants }} чел.
               }
             </span>
-          </label>
-          <input
-            type="number"
-            id="input-participants"
+          </div>
+          <select
+            id="select-participants"
             name="participants"
-            [(ngModel)]="selectedParticipants"
-          />
+            [(ngModel)]="selectedParticipants">
+            <option value="1">1 участник</option>
+            <option value="2">2 участника</option>
+            <option value="3">3 участника</option>
+            <option value="4">4 участника</option>
+            <option value="5">5 участников</option>
+          </select>
           <fa-icon class="item-icon" [icon]="arrowIcon"></fa-icon>
         </div>
 
         <button
           class="form-button"
-          id="button-find-program" 
+          id="button-find-program"
+          [disabled]="!selectedLocation || !selectedDate || !selectedParticipants"
           (click)="toastService.showSuccess('Программа тура успешно скачана в PDF!')">
           Найти программу
         </button>
