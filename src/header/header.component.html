@@ -3,12 +3,12 @@
     <div class="container">
       @if (isLoading) {
         <div id="header-loader" class="icon-isLoading">
-          <img src="images/loader_icon.svg" alt="Загрузка" />
+          <fa-icon [icon]="spinnerIcon" animation="spin"></fa-icon>
         </div>
       }
 
       <div class="icon-cap">
-        <img src="images/logo_icon.svg" alt="РУМТИБЕТ" />
+        <fa-icon [icon]="logoIcon"></fa-icon>
         <h1>{{ companyTitle }}</h1>
       </div>
 
@@ -29,6 +29,20 @@
         (click)="toastService.showInfo('Форма консультации загружается...')">
         Консультация
       </button>
+
+      <div class="theme-switcher">
+        <p-selectbutton
+          id="theme-select-btn"
+          [options]="themes"
+          [allowEmpty]="false"
+          [ngModel]="themeService.theme$ | async"
+          (ngModelChange)="onThemeChange($event)" />
+        <p-toggleswitch
+          id="dark-mode-toggle"
+          [ngModel]="themeService.isDark$ | async"
+          (ngModelChange)="onDarkModeChange($event)" />
+        <fa-icon [icon]="(themeService.isDark$ | async) ? moonIcon : sunIcon"></fa-icon>
+      </div>
 
       <div class="cotainer-date">
         <div class="date-botton-row">

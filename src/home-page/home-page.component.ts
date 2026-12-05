@@ -9,23 +9,34 @@ import { IDestination } from '../interfaces/IDestination';
 import { IArticle } from '../interfaces/IArticle';
 import { IMessage } from '../interfaces/IMessage';
 import { MessageType } from '../enums/MessageType';
-
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { faChevronDown, faUsers, faShieldHalved, faTag, faStar } from '@fortawesome/free-solid-svg-icons';
+import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 
 
 @Component({
   selector: 'app-home-page',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FontAwesomeModule],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
 })
-
 export class HomePageComponent {
 
-  toastService: ToastService = inject(ToastService)
+  toastService: ToastService = inject(ToastService);
+  arrowIcon: IconDefinition = faChevronDown;
+  calendarIcon: IconDefinition = faCalendar;
+  starIcon: IconDefinition = faStar;
+
+  tourIcons: Record<string, IconDefinition> = {
+    people: faUsers,
+    shield: faShieldHalved,
+    tag: faTag
+  };
 
   messages: IMessage[] = [
-    { type: MessageType.Success, message:'Успешно!', id: 1 },
-    { type: MessageType.Info, message:'Инфо', id: 2 },
+    { type: MessageType.Success, message: 'Успешно!', id: 1 },
+    { type: MessageType.Info, message: 'Инфо', id: 2 },
     { type: MessageType.Warn, message: 'Предупреждение', id: 3 },
     { type: MessageType.Error, message: 'Ошибка', id: 4 },
   ];
@@ -41,8 +52,7 @@ export class HomePageComponent {
   activeMode: string = 'date';
   clickerCount: number = 0;
 
-
-  tours: ITour [] = [
+  tours: ITour[] = [
     {
       id: 1,
       title: 'Опытный гид',
@@ -129,20 +139,19 @@ export class HomePageComponent {
   ];
 
   impressionImages: string[] = [
-  'photographer',
-  'travel-map',
-  'hotel-by-sea',
-  'sea-coast',
-  'canyon-view',
-  'travel-diary'
+    'photographer',
+    'travel-map',
+    'hotel-by-sea',
+    'sea-coast',
+    'canyon-view',
+    'travel-diary'
   ];
-
 
   companyTitle: string = 'РУМТИБЕТ';
   stringCollection: Collection<string> = new Collection<string>();
   numberCollection: Collection<number> = new Collection<number>();
-  
-  servicesList = [
+
+  servicesList: { id: number; text: string; link: string }[] = [
     { id: 1, text: 'Прогулки в горы летом', link: '#' },
     { id: 2, text: 'Зимние походы в горы', link: '#' },
     { id: 3, text: 'Посещение храмов в горах', link: '#' },
@@ -151,7 +160,7 @@ export class HomePageComponent {
     { id: 6, text: 'Поездка в Африку', link: '#' }
   ];
 
-  articlesList = [
+  articlesList: { id: number; text: string; link: string }[] = [
     { id: 1, text: 'Как собрать в долгий поход?', link: '#' },
     { id: 2, text: 'Жизненно важные предметы для похода', link: '#' },
     { id: 3, text: 'Медицинская страховка, гарантия безопасности', link: '#' },
