@@ -2,16 +2,64 @@
 @use './normalize';
 
 * {
-    font-family: 'Nunito-Sans';
+  font-family: 'Nunito Sans';
 }
 
 .container {
-    display: block;
-    width: 1180px;
+  display: block;
+  width: 1180px;
 }
 
 :root {
-    --basic-color:  #18121E;
-    --white-color: #FDFDFD;
-    --secondary-color: #F2BE22;
+  --basic-color: #18121E;
+  --white-color: #FDFDFD;
+  --secondary-color: #F2BE22;
 }
+
+html.app-dark {
+  --basic-color: #FDFDFD;
+  --white-color: #18121E;
+}
+
+body {
+  background-color: var(--white-color);
+  color: var(--basic-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.app-dark h1,
+html.app-dark h2,
+html.app-dark h3,
+html.app-dark label,
+html.app-dark p,
+html.app-dark span {
+  color: #FDFDFD !important;
+}
+
+html.app-dark input,
+html.app-dark select {
+  background-color: #27272a !important;
+  color: #FDFDFD !important;
+  border-color: #52525b !important;
+}
+
+html.app-dark input::placeholder {
+  color: #a1a1aa !important;
+}
+
+html.app-dark .user-card,
+html.app-dark .search-container,
+html.app-dark .users-search,
+html.app-dark [class*="card"],
+html.app-dark [class*="search"] {
+  background-color: #27272a !important;
+  border-color: #3f3f46 !important;
+}
+
+html.app-dark .user-card button,
+html.app-dark [class*="card"] button {
+  background-color: #e53935 !important;
+  color: #FDFDFD !important;
+  border-color: #e53935 !important;
+}
+

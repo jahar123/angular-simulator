@@ -8,12 +8,7 @@ import { Observable, BehaviorSubject } from 'rxjs';
 })
 export class ToastService {
 
-  private messagesSubject: BehaviorSubject<IMessage[]> = new BehaviorSubject<IMessage[]>([
-    { id: 1, message: 'Успешно!', type: MessageType.Success },
-    { id: 2, message: 'Ошибка!', type: MessageType.Error },
-    { id: 3, message: 'Предупреждение!', type: MessageType.Warn },
-    { id: 4, message: 'Инфо!', type: MessageType.Info },
-  ]);
+  private messagesSubject: BehaviorSubject<IMessage[]> = new BehaviorSubject<IMessage[]>([]);
 
   get toastMessages(): Observable<IMessage[]> {
     return this.messagesSubject.asObservable();
