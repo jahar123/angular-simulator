@@ -63,3 +63,32 @@ html.app-dark [class*="card"] button {
   border-color: #e53935 !important;
 }
 
+@keyframes gradient-border-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-border-active {
+  border: var(--gradient-thickness, 2px) solid transparent !important;
+  background-image:
+    linear-gradient(#f4f4f5, #f4f4f5),
+    linear-gradient(90deg, var(--gradient-colors, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #ff6b6b)) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-size: 100% 100%, 300% 300% !important;
+  animation: gradient-border-shift 3s ease infinite !important;
+}
+
+html.app-dark .gradient-border-active {
+  background-image:
+    linear-gradient(#3f3f46, #3f3f46),
+    linear-gradient(90deg, var(--gradient-colors, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #ff6b6b)) !important;
+}
+

@@ -231,7 +231,7 @@
   justify-content: space-between;
   align-items: center;
   box-sizing: border-box;
-  padding: 0 162px;
+  padding: 0 332px;
 }
 
 .footer-privaci-politic span {
@@ -243,4 +243,14 @@
 
 .footer-privaci-politic span:hover {
   text-decoration: underline;
+}
+
+.footer-subscription span,
+.footer-subscription p,
+.footer-subscription .footer-title {
+  color: #18121E !important;
+}
+
+.footer-subscription .subtitle {
+  color: #F2BE22 !important;
 }

@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IUser } from '../interfaces/IUser';
+import { BoldHoverDirective } from '../directives/bold-hover.directive';
+import { GradientBorderDirective } from '../directives/gradient-border.directive';
 
 type ToFormGroup<T> = FormGroup<{
   [K in keyof T]: T[K] extends object
@@ -11,7 +13,7 @@ type ToFormGroup<T> = FormGroup<{
 @Component({
   selector: 'app-user-create',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BoldHoverDirective, GradientBorderDirective],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.scss'
 })
