@@ -15,6 +15,7 @@
             type="text"
             formControlName="name"
             placeholder="Введите имя"
+            appGradientBorder
           />
           @if (userForm.controls.name.invalid && userForm.controls.name.touched) {
             <span class="user-create-error">Обязательно (от 2 до 100 символов)</span>
@@ -29,6 +30,7 @@
             type="text"
             formControlName="username"
             placeholder="Введите логин"
+            appGradientBorder
           />
           @if (userForm.controls.username.invalid && userForm.controls.username.touched) {
             <span class="user-create-error">Обязательно (от 3 до 30 символов)</span>
@@ -43,6 +45,7 @@
             type="email"
             formControlName="email"
             placeholder="example@mail.com"
+            appGradientBorder
           />
           @if (userForm.controls.email.invalid && userForm.controls.email.touched) {
             <span class="user-create-error">Введите корректный email (до 100 символов)</span>
@@ -57,6 +60,7 @@
             type="text"
             formControlName="phone"
             placeholder="Введите телефон"
+            appGradientBorder
           />
           @if (userForm.controls.phone.invalid && userForm.controls.phone.touched) {
             <span class="user-create-error">Обязательно (от 10 до 25 символов)</span>
@@ -71,6 +75,7 @@
             type="text"
             formControlName="website"
             placeholder="example.com"
+            appGradientBorder
           />
           @if (userForm.controls.website.invalid && userForm.controls.website.touched) {
             <span class="user-create-error">Максимум 100 символов</span>
@@ -90,6 +95,7 @@
             type="text"
             formControlName="city"
             placeholder="Введите город"
+            appGradientBorder
           />
           @if (userForm.controls.address.controls.city.invalid && userForm.controls.address.controls.city.touched) {
             <span class="user-create-error">Обязательно (до 50 символов)</span>
@@ -104,6 +110,7 @@
             type="text"
             formControlName="street"
             placeholder="Введите улицу"
+            appGradientBorder
           />
           @if (userForm.controls.address.controls.street.invalid && userForm.controls.address.controls.street.touched) {
             <span class="user-create-error">Обязательно (до 100 символов)</span>
@@ -118,6 +125,7 @@
             type="text"
             formControlName="suite"
             placeholder="Введите офис"
+            appGradientBorder
           />
           @if (userForm.controls.address.controls.suite.invalid && userForm.controls.address.controls.suite.touched) {
             <span class="user-create-error">Максимум 50 символов</span>
@@ -132,6 +140,7 @@
             type="text"
             formControlName="zipcode"
             placeholder="Введите индекс"
+            appGradientBorder
           />
           @if (userForm.controls.address.controls.zipcode.invalid && userForm.controls.address.controls.zipcode.touched) {
             <span class="user-create-error">Обязательно (от 5 до 10 символов)</span>
@@ -147,6 +156,7 @@
               type="text"
               formControlName="lat"
               placeholder="-37.3159"
+              appGradientBorder
             />
             @if (userForm.controls.address.controls.geo.controls.lat.invalid && userForm.controls.address.controls.geo.controls.lat.touched) {
               <span class="user-create-error">Обязательное поле</span>
@@ -161,6 +171,7 @@
               type="text"
               formControlName="lng"
               placeholder="81.1496"
+              appGradientBorder
             />
             @if (userForm.controls.address.controls.geo.controls.lng.invalid && userForm.controls.address.controls.geo.controls.lng.touched) {
               <span class="user-create-error">Обязательное поле</span>
@@ -181,6 +192,7 @@
             type="text"
             formControlName="name"
             placeholder="Название компании"
+            appGradientBorder
           />
           @if (userForm.controls.company.controls.name.invalid && userForm.controls.company.controls.name.touched) {
             <span class="user-create-error">Обязательно (до 50 символов)</span>
@@ -195,6 +207,7 @@
             type="text"
             formControlName="catchPhrase"
             placeholder="Девиз или миссия"
+            appGradientBorder
           />
           @if (userForm.controls.company.controls.catchPhrase.invalid && userForm.controls.company.controls.catchPhrase.touched) {
             <span class="user-create-error">Максимум 200 символов</span>
@@ -209,6 +222,7 @@
             type="text"
             formControlName="bs"
             placeholder="Направление работы"
+            appGradientBorder
           />
           @if (userForm.controls.company.controls.bs.invalid && userForm.controls.company.controls.bs.touched) {
             <span class="user-create-error">Максимум 100 символов</span>
@@ -221,6 +235,7 @@
       type="submit"
       class="user-create-submit-btn"
       id="user-create-submit-btn"
+      appBoldHover
       [disabled]="userForm.invalid">
       Добавить пользователя
     </button>

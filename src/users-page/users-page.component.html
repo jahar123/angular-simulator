@@ -5,13 +5,18 @@
 
   <app-users-filter (filterChange)="onFilterChange($event)"></app-users-filter>
 
-  <div class="users-grid">
-    @for (user of (filteredUsers$ | async) ?? []; track user.id) {
-      <app-user-card
-        [user]="user"
-        (deleteUser)="onDeleteUser($event)"
-      ></app-user-card>
-    }
-  </div>
-</section>
+  @if (filteredUsers$ | async; as users) {
+    <p class="users-count">
+      Найдено: {{ users.length }} {{ users.length | plural:'пользователь':'пользователя':'пользователей' }}
+    </p>
 
+    <div class="users-grid">
+      @for (user of users; track user.id) {
+        <app-user-card
+          [user]="user"
+          (deleteUser)="onDeleteUser($event)"
+        ></app-user-card>
+      }
+    </div>
+  }
+</section>
