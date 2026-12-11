@@ -1,14 +1,12 @@
-import { Directive, ElementRef, HostListener, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, HostListener, Renderer2, inject } from '@angular/core';
 
 @Directive({
   selector: '[appBoldHover]',
 })
 export class BoldHoverDirective {
 
-  constructor(
-    private elementRef: ElementRef,
-    private renderer: Renderer2,
-  ) {}
+  private readonly elementRef: ElementRef = inject(ElementRef);
+  private readonly renderer: Renderer2 = inject(Renderer2);
 
   @HostListener('mouseenter')
   onMouseEnter(): void {
@@ -21,3 +19,4 @@ export class BoldHoverDirective {
   }
 
 }
+

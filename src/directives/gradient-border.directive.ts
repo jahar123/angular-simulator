@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, Input, OnDestroy, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, HostListener, Input, OnDestroy, Renderer2, inject } from '@angular/core';
 
 export interface GradientConfiguration {
   delay?: number;
@@ -13,21 +13,21 @@ export class GradientBorderDirective implements OnDestroy {
 
   @Input('GradientConfiguration') config?: GradientConfiguration;
 
-  private timerId: ReturnType<typeof setTimeout> | null = null;
+  private readonly elementRef: ElementRef = inject(ElementRef);
+  private readonly renderer: Renderer2 = inject(Renderer2);
+  private readonly defaultDelayMs: number = 1000;
+  private readonly defaultThickness: string = '2px';
   private readonly defaultColors: string[] = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#ff6b6b'];
 
-  constructor(
-    private elementRef: ElementRef,
-    private renderer: Renderer2,
-  ) {}
+  private timerId: ReturnType<typeof setTimeout> | null = null;
 
   @HostListener('mouseenter')
   onMouseEnter(): void {
     this.clearTimer();
 
-    const delay: number = this.config?.delay ?? 1000;
+    const delay: number = this.config?.delay ?? this.defaultDelayMs;
     const colors: string[] = this.config?.colors?.length ? this.config.colors : this.defaultColors;
-    const thickness: string = this.config?.thickness ?? '2px';
+    const thickness: string = this.config?.thickness ?? this.defaultThickness;
 
     this.timerId = setTimeout((): void => {
       const gradientColors: string = colors.join(', ');
