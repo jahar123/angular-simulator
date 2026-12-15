@@ -82,17 +82,17 @@
 .user-create-submit-btn {
   align-self: flex-start;
   padding: 12px 24px;
-  background-color: #d97706;
+  background-color: #22c55e;
   color: #ffffff;
   border: none;
   border-radius: 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: normal;
   cursor: pointer;
   transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    background-color: #b45309;
+    background-color: #16a34a;
   }
 
   &:disabled {

@@ -1,6 +1,6 @@
 
-<article class="user-card">
-  <h2 class="user-card-name">{{ user.name }}</h2>
+<article class="user-card" appGradientBorder [GradientConfiguration]="{ delay: 1000, thickness: '2px', colors: ['#6366f1', '#8b5cf6', '#06b6d4', '#6366f1'] }">
+  <h2 class="user-card-name">{{ user.name | uppercase }}</h2>
   <p class="user-card-username">@{{ user.username }}</p>
 
   <h3 class="user-card-subtitle">Контакты</h3>
@@ -10,7 +10,7 @@
   </p>
   <p class="user-card-row">
     <span class="user-card-label">Телефон:</span>
-    <span class="user-card-value">{{ user.phone }}</span>
+    <span class="user-card-value">{{ user.phone | phoneFormat:'international' }}</span>
   </p>
   <p class="user-card-row">
     <span class="user-card-label">Веб-сайт:</span>
@@ -59,6 +59,7 @@
   <button [id]="'delete-user-btn-' + user.id"
     type="button"
     class="user-card-delete-btn"
+    appBoldHover
     (click)="onDeleteUser()"
   >
     Удалить пользователя
